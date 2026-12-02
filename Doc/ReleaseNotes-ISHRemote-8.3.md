@@ -53,7 +53,7 @@ Set-IshDocumentObj -Metadata (Set-IshMetadataField -Name "FSTATUS" -Level Lng -V
 * Enhanced `New-IshSession` and `Test-IshSession` protocol `Autodetect` (the default) to select `OpenApiWithOpenIdConnect` on Tridion Docs 15/15.0.0 and later, instead of `WcfSoapWithOpenIdConnect` on earlier ISHRemote versions. Cmdlets already choose between OpenAPI and SOAP per call, so `WcfSoapWithOpenIdConnect` remains the per-cmdlet fallback. An explicit `-Protocol`, including `WcfSoapWithOpenIdConnect`, works as before.  See #282. Thanks @ddemeyer
 * Package bumps, deliberate adding of `System.Security.Cryptography.Xml` to fix vulnerability coming from transitive `System.ServiceModel.Primitives`. See #278 and #279. Thanks @ddemeyer
 * Augmented `Search-IshDocumentObj` with parameter `-SemanticQuery` as shorthand for a semantic vector search, next to the existing `-SimpleQuery` keyword search. It generates the same default `<ishquery>` but targets a semantic field instead of `ISHANYWHERE`, so `Search-IshDocumentObj -SemanticQuery "replace oil in vehicle"` is all you need. The new `-SemanticMode` parameter selects the behavior: `TopK` (default, field `ISHSEMANTICINCONTENT`) is faster but returns at most the K closest documents, so results and `-Count` can be incomplete; `VectorSimilarity` (field `ISHSEMANTICALLINCONTENT`) returns every document above the relevance threshold, but is slower and its count is approximate. Requires Tridion Docs 15.4.0 and up. See #289. Thanks @ddemeyer
-
+* Replaced the deprecated `Microsoft.Extensions.ApiDescription.Client` (deprecated as of .NET 10) with NSwag CLI tooling (#258). The OpenAPI clients `OpenApiAM10` and `OpenApiISH30` are now generated before compilation by `dotnet nswag run` from a standalone `OpenApi*.nswag` file next to each `OpenApi*.json`, using NSwag pinned in `.config/dotnet-tools.json`. The generated client code is byte-identical to before, so no cmdlet changes. Stayed with NSwag, Kiota is out of scope.
 
 
 
@@ -83,6 +83,15 @@ All cmdlets and business logic are fully compatible.
     * Authentication over Client Credentials Flow with valid `-ClientId`/`-ClientSecret` combination, and mapped in the CMS to a User Profile over `FISHEXTERNALID` which is disabled will error out with `[-6] Your account has been disabled. Please see your system administrator.`. Please make sure in Organize Space that the one CMS User Profile holding the client in the External Id field is an enabled profile.
     * Refresh Token is not used to refresh the Access Token in the background (seperate thread), it is only used to refresh when the next cmdlet is triggered before expiration. Authentication over either Client Credentials or System Browser was succesful but the Access Token expired. You do not need to create a `New-IShSession`, every cmdlet will attempt to get a token (either refresh or re-logon if required) based on the cmdlets (implicit) `-IShSession` parameter. 
 * Using `New-IshSession` parameter `-PSCredential` on 14SP4/14.0.4 or earlier works like before, as it means username/password authentication over protocol `WcfSoapWithWsTrust`.  However, using `-PSCredential` on 15/15.0.0+ means that you are using protocol `WcfSoapOverOpenIdConnect`, so expecting a client/secret. If you then provide username/password, you will get error `GetTokensOverClientCredentialsAsync Access Error[invalid_client]`. Note that you can force by adding `-Protocol WcfSoapWithWsTrust` to the `New-IshSession` cmdlet.
+
+
+## Dependencies
+
+| Library | Before | After | Note |
+|---------|--------|-------|------|
+| Microsoft.Extensions.ApiDescription.Client | 8.0.34 | n/a (removed) | deprecated as of .NET 10, replaced by NSwag CLI (#258) |
+| NSwag.ApiDescription.Client | 14.8.0 | n/a (removed) | replaced by local tool NSwag.ConsoleCore |
+| NSwag.ConsoleCore (dotnet tool) | n/a (new) | 14.8.0 | generates `OpenApiAM10` and `OpenApiISH30` clients (#258) |
 
 
 ## Quality Assurance

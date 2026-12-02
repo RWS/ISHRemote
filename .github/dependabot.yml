@@ -100,11 +100,7 @@ updates:
         update-types: ["version-update:semver-major"]
 
       # Microsoft.Extensions.* - net48 pins to 8.x LTS baseline.
-      # ApiDescription.Client is also build-tooling for NSwag-generated OpenAPI
-      # clients (do not hand-edit); tracked under issue #258.
       - dependency-name: "Microsoft.Extensions.Logging.Abstractions"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "Microsoft.Extensions.ApiDescription.Client"
         update-types: ["version-update:semver-major"]
 
       # Duende.IdentityModel / OidcClient - net48/net6.0 pin to one major,

@@ -1,0 +1,26 @@
+<Project>
+  <!--
+    Generates the OpenAPI C# client from the .nswag file next to the OpenAPI json, before compilation.
+    Replaces the deprecated Microsoft.Extensions.ApiDescription.Client + <OpenApiReference> mechanism.
+    The NSwag version is pinned in .config/dotnet-tools.json (repository root).
+    The importing project sets $(NSwagConfigFile) (e.g. OpenApiISH30.nswag).
+    The generated file (obj/*.cs) is identical to what the former <OpenApiReference> produced.
+  -->
+  <PropertyGroup>
+    <NSwagGeneratedFile>$(MSBuildProjectDirectory)/obj/$(MSBuildProjectName.Replace('Trisoft.ISHRemote.', ''))Client.cs</NSwagGeneratedFile>
+  </PropertyGroup>
+
+  <Target Name="GenerateNSwagClient" BeforeTargets="BeforeCompile;CoreCompile"
+          Inputs="$(MSBuildProjectDirectory)/$(NSwagConfigFile);$(MSBuildProjectDirectory)/$(NSwagConfigFile.Replace('.nswag', '.json'))"
+          Outputs="$(NSwagGeneratedFile)">
+    <Exec Command="dotnet tool restore" WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <Exec Command="dotnet nswag run &quot;$(NSwagConfigFile)&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
+  <Target Name="IncludeNSwagGeneratedClient" AfterTargets="GenerateNSwagClient" BeforeTargets="BeforeCompile;CoreCompile">
+    <ItemGroup>
+      <Compile Remove="$(NSwagGeneratedFile)" />
+      <Compile Include="$(NSwagGeneratedFile)" />
+    </ItemGroup>
+  </Target>
+</Project>
