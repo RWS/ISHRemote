@@ -163,13 +163,22 @@ function Register-IshRemoteMcpTool {
         }
         # If verb is Delete, then destructiveHint=$true
         # If verb is Get, then idempotentHint=$true
-        # Omit title and openWorldHint to hold defaults
+        # Omit openWorldHint to hold defaults
         # if verb is Get, then readOnlyHint=$true
 
 
 
+        # Human-readable title for IDE/chat UIs, e.g. Get-IshFolder becomes 'Get ISH Folder'
+        $title = ($CommandInfo.Name -creplace '([a-z0-9])([A-Z])', '$1 $2') -replace '-', ' ' -creplace '\bIsh\b', 'ISH'
+
+        if ($fullLoad -and $inputSchema.properties.Count -eq 0) {
+            # Tool without parameters, so reject any argument
+            $inputSchema = [ordered]@{ type = 'object'; additionalProperties = $false }
+        }
+
         $results[$CommandInfo.Name] = [ordered]@{ # Keep using CommandInfo.Name as key for internal logic
             name        = $CommandInfo.Name # Use original name for output
+            title       = $title
             description = $description
             annotations = $annotations
             inputSchema = $inputSchema
