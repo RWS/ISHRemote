@@ -227,8 +227,8 @@ Describe 'AI instruction files are internally consistent and correctly wired' {
 
         It "[<CfName>] applyTo: matches paths: in stub" `
            -TestCases $script:pairedCases {
-            $applyTo = @(Get-FmValue -FilePath $CfPath -Key 'applyTo' | Sort-Object)
-            $paths   = @(Get-FmValue -FilePath $SfPath -Key 'paths'   | Sort-Object)
+            $applyTo = @([string[]](Get-FmValue -FilePath $CfPath -Key 'applyTo') | Sort-Object)
+            $paths   = @([string[]](Get-FmValue -FilePath $SfPath -Key 'paths')   | Sort-Object)
             $applyTo | Should-BeCollection $paths -Because (
                 "applyTo: in '$CfName' and paths: in '$SfName' must express the same glob. " +
                 "Update the out-of-sync value - see AGENTS.md > Maintaining these instructions.")
