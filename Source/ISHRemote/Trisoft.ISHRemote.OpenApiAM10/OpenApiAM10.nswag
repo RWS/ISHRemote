@@ -1,0 +1,24 @@
+{
+  "runtime": "Default",
+  "documentGenerator": {
+    "fromDocument": {
+      "json": "",
+      "url": "OpenApiAM10.json",
+      "output": null
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "clientBaseClass": null,
+      "className": "OpenApiAM10{controller}Client",
+      "namespace": "Trisoft.ISHRemote.OpenApiAM10",
+      "exceptionClass": "OpenApiAM10{controller}Exception",
+      "operationGenerationMode": "SingleClientFromOperationId",
+      "generateClientClasses": true,
+      "useBaseUrl": true,
+      "generateBaseUrlProperty": true,
+      "useHttpClientCreationMethod": true,
+      "output": "obj/OpenApiAM10Client.cs"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "runtime": "Default",
+  "documentGenerator": {
+    "fromDocument": {
+      "json": "",
+      "url": "OpenApiISH30.json",
+      "output": null
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "clientBaseClass": null,
+      "className": "OpenApiISH30{controller}Client",
+      "namespace": "Trisoft.ISHRemote.OpenApiISH30",
+      "exceptionClass": "OpenApiISH30{controller}Exception",
+      "operationGenerationMode": "SingleClientFromOperationId",
+      "generateClientClasses": true,
+      "useBaseUrl": true,
+      "generateBaseUrlProperty": true,
+      "useHttpClientCreationMethod": true,
+      "output": "obj/OpenApiISH30Client.cs"
+    }
+  }
+}
