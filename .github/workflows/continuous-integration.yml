@@ -43,7 +43,7 @@ jobs:
 
     steps:
     - name: PowerShell Update to latest stable (initially because 7.2.13/lts had issues, forcing latest stable)
-      uses: bjompen/UpdatePWSHAction@v1.1.0
+      uses: bjompen/UpdatePWSHAction@v1.1.2
       with:
         ReleaseVersion: 'Stable'
 
@@ -135,7 +135,7 @@ jobs:
 
     steps:
     - name: PowerShell Update to latest stable (initially because 7.2.13/lts had issues, forcing latest stable)
-      uses: bjompen/UpdatePWSHAction@v1.1.0
+      uses: bjompen/UpdatePWSHAction@v1.1.2
       with:
         ReleaseVersion: 'Stable'
 
